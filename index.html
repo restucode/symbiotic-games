@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SymbioticGames</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="dimension-warp" class="warp-effect"></div>
+
+    <div id="lightbox" class="hidden" onclick="closeLightbox()">
+        <span class="close-lightbox">&times;</span>
+        <img id="lightbox-img" src="" alt="Fullscreen Preview">
+    </div>
+
+    <nav>
+        <div class="logo" onclick="resetToHome()" title="Back to Home / Reset Filter">
+            SYMBIOTIC<span>GAMES</span>
+        </div>
+        
+        <div class="search-container">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="search-input" placeholder="Search game, genre, or tech..." autocomplete="off">
+        </div>
+    </nav>
+
+    <main id="gallery-view">
+        <header class="hero">
+            <h1>DISCOVER YOUR <span class="highlight">MISSION</span></h1>
+            <p>Experimental Web Games & FUN</p>
+        </header>
+
+        <section class="grid-container" id="cards-container">
+            
+            <div class="card" onclick="openGame(0)">
+                <div class="card-image" style="background-image: url('img/agent.png')"></div>
+                <div class="card-content">
+                    <span class="category">Arcade</span>
+                    <h3>Symiotic Agent Shooter</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge" onclick="filterTag(event, 'Retro')">Retro</span>
+                        <span class="tech-badge" onclick="filterTag(event, 'Action')">Action</span>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="card" onclick="openGame(1)">
+                <div class="card-image" style="background-image: url('img/blox.png')"></div>
+                <div class="card-content">
+                    <span class="category">Classic</span>
+                    <h3>Block Stacker</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge" onclick="filterTag(event, 'Physics')">Physics</span>
+                        <span class="tech-badge" onclick="filterTag(event, 'Casual')">Casual</span>
+                    </div>
+                                    
+                </div>
+            </div>
+
+            <div class="card" onclick="openGame(2)">
+                <div class="card-image" style="background-image: url('img/flappy.png')"></div>
+                <div class="card-content">
+                    <span class="category">Arcade</span>
+                    <h3>Symbiotic Flappy Agent</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge" onclick="filterTag(event, 'Endless')">Endless</span>
+                        <span class="tech-badge" onclick="filterTag(event, 'Runner')">Runner</span>
+                    </div>
+                
+                </div>
+            </div>
+
+            <div class="card" onclick="openGame(3)">
+                <div class="card-image" style="background-image: url('img/memorymatch.png')"></div>
+                <div class="card-content">
+                    <span class="category">Logic</span>
+                    <h3>Symbiotic Memory Match</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge" onclick="filterTag(event, 'Brain')">Brain</span>
+                        <span class="tech-badge" onclick="filterTag(event, 'Puzzle')">Puzzle</span>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="card" onclick="openGame(4)">
+                <div class="card-image" style="background-image: url('img/pacman.png')"></div>
+                <div class="card-content">
+                    <span class="category">Classic</span>
+                    <h3>Symbiotic Pacman Agent</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge" onclick="filterTag(event, 'Maze')">Maze</span>
+                        <span class="tech-badge" onclick="filterTag(event, 'Strategy')">Strategy</span>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="card" onclick="openGame(5)">
+                <div class="card-image" style="background-image: url('img/quiz.png')"></div>
+                <div class="card-content">
+                    <span class="category">Trivia</span>
+                    <h3>Symbiotic Quiz</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge" onclick="filterTag(event, 'Education')">Education</span>
+                    </div>
+                    
+                </div>
+            </div>
+
+            <div class="card" onclick="openGame(6)">
+                <div class="card-image" style="background-image: url('img/snake.png')"></div>
+                <div class="card-content">
+                    <span class="category">Classic</span>
+                    <h3>Symbiotic Snake</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge" onclick="filterTag(event, 'Custom')">Custom</span>
+                        <span class="tech-badge" onclick="filterTag(event, 'Retro')">Retro</span>
+                    </div>
+                    
+                </div>
+            </div>
+
+        </section>
+
+        <div id="no-results" class="hidden" style="text-align:center; padding: 50px; color: #666;">
+            <h3>No coordinates found in this sector.</h3>
+        </div>
+    </main>
+
+    <section id="detail-view" class="hidden">
+        <div class="detail-header">
+            <button class="back-btn" onclick="goBack()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                BACK TO STORE
+            </button>
+            <span class="mobile-hint">Swipe Left to Back &larr;</span>
+        </div>
+
+        <div class="detail-content">
+            <div class="game-preview" id="game-img-display" title="Click to Expand Fullscreen"></div>
+            
+            <div class="game-info">
+                <h1 id="game-title">Game Title</h1>
+                <p id="game-desc" class="description">Description goes here...</p>
+                
+                <div class="action-area">
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="launchGame()">INITIALIZE GAME</button>
+                        <button class="btn-secondary" onclick="resetToHome()">BACK TO HOME</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
