@@ -32,21 +32,59 @@ nav {
 .logo:hover { transform: scale(1.05); }
 .logo span { color: var(--volt); }
 
-/* Search Bar */
+/* --- Search Elements --- */
+
+/* 1. Desktop Search Container */
 .search-container { position: relative; width: 300px; }
 .search-icon {
     position: absolute; left: 15px; top: 50%;
     transform: translateY(-50%); color: var(--text-muted);
 }
-#search-input {
+.search-container input {
     width: 100%; padding: 12px 15px 12px 45px;
     background: #2a2a2a; border: 1px solid transparent;
     border-radius: 30px; color: white; font-size: 0.9rem;
     transition: all 0.3s ease;
 }
-#search-input:focus {
+.search-container input:focus {
     background: #333; border-color: var(--volt);
     box-shadow: 0 0 10px rgba(193, 253, 91, 0.2); outline: none;
+}
+
+/* 2. Mobile Search Trigger Icon (Default Hidden) */
+.mobile-search-trigger {
+    display: none; /* Hidden on Desktop */
+    color: var(--text); cursor: pointer; padding: 10px;
+}
+
+/* 3. Mobile Search POP-UP Overlay */
+#search-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+    background: rgba(18, 18, 18, 0.98); 
+    backdrop-filter: blur(5px);
+    z-index: 200; /* Di atas navbar */
+    display: flex; justify-content: center; align-items: flex-start;
+    padding-top: 100px;
+    animation: slideDown 0.3s ease;
+}
+@keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.search-bar-wrapper {
+    position: relative; width: 90%; max-width: 500px;
+}
+.search-icon-overlay {
+    position: absolute; left: 20px; top: 50%; transform: translateY(-50%);
+    color: var(--volt);
+}
+#mobile-search-input {
+    width: 100%; padding: 20px 50px 20px 55px;
+    background: #2a2a2a; border: 2px solid var(--volt);
+    border-radius: 50px; color: white; font-size: 1.1rem;
+    box-shadow: 0 0 30px rgba(193, 253, 91, 0.15); outline: none;
+}
+.close-search-btn {
+    position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+    font-size: 2rem; cursor: pointer; color: #fff; line-height: 1;
 }
 
 /* --- Hero & Grid --- */
@@ -73,18 +111,12 @@ nav {
     border-color: var(--volt);
 }
 .card-image { height: 260px; background-size: cover; background-position: center; }
-.card-content { 
-    padding: 20px; 
-    transform: translateZ(20px); 
-}
+.card-content { padding: 20px; transform: translateZ(20px); }
 .category { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
 .card h3 { margin: 8px 0; font-size: 1.1rem; }
-.price { color: var(--volt); font-size: 0.9rem; font-weight: 600; text-align: right; }
 
 /* --- Tech Badges --- */
-.tech-stack {
-    display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 15px 0;
-}
+.tech-stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 15px 0; }
 .tech-badge {
     font-size: 0.7rem; padding: 4px 8px;
     background: rgba(255, 255, 255, 0.05);
@@ -128,10 +160,7 @@ nav {
     cursor: zoom-in; 
     transition: transform 0.3s ease;
 }
-.game-preview:hover {
-    transform: scale(1.02);
-    border-color: var(--volt);
-}
+.game-preview:hover { transform: scale(1.02); border-color: var(--volt); }
 
 .game-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 .game-info h1 { font-size: 2.5rem; margin-bottom: 15px; line-height: 1.1; color: var(--volt); }
@@ -148,21 +177,16 @@ button { flex: 1; padding: 16px; border-radius: 8px; font-weight: 700; cursor: p
 /* --- LIGHTBOX (FULLSCREEN IMAGE) --- */
 #lightbox {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.95); /* Background gelap transparan */
-    z-index: 2000; /* Paling depan */
+    background: rgba(0, 0, 0, 0.95); z-index: 2000;
     display: flex; justify-content: center; align-items: center;
-    animation: fadeIn 0.3s ease;
-    cursor: zoom-out;
+    animation: fadeIn 0.3s ease; cursor: zoom-out;
 }
-
 #lightbox img {
     max-width: 90%; max-height: 90%;
     border: 2px solid var(--volt);
     box-shadow: 0 0 50px rgba(193, 253, 91, 0.3);
-    border-radius: 8px;
-    object-fit: contain;
+    border-radius: 8px; object-fit: contain;
 }
-
 .close-lightbox {
     position: absolute; top: 30px; right: 40px;
     font-size: 3rem; color: white; cursor: pointer;
@@ -179,13 +203,46 @@ button { flex: 1; padding: 16px; border-radius: 8px; font-weight: 700; cursor: p
 }
 .warp-effect.active { transform: scale(4); opacity: 1; pointer-events: all; }
 
-/* --- Responsive --- */
+/* --- RESPONSIVE FIX (MOBILE) --- */
 @media (max-width: 768px) {
-    .detail-content { flex-direction: column; }
-    .game-preview { width: 100%; height: 250px; }
-    .search-container { width: 150px; }
-    .search-container input { font-size: 0.8rem; padding-left: 35px; }
-    .mobile-hint { display: block; }
-    .hero h1 { font-size: 1.8rem; }
-    #lightbox img { max-width: 95%; width: 95%; }
+    
+    .back-btn {
+        display: none !important; 
+    }
+
+    /* 2. Layout Detail */
+    .detail-content { 
+        flex-direction: column; 
+        padding-bottom: 80px; 
+    }
+    
+    .detail-header {
+        padding: 10px 0;
+        justify-content: center; 
+        min-height: 40px; 
+    }
+
+    .game-preview { 
+        width: 100%; 
+        height: 300px; 
+        flex: none; 
+        margin-bottom: 25px; 
+    }
+
+    .desktop-search { display: none; }
+    .mobile-search-trigger { display: block; }
+    
+    .mobile-hint { 
+        display: block; 
+        margin-top: 0; 
+        opacity: 0.8; 
+        font-size: 0.85rem; 
+        text-align: center;
+    }
+    
+    .hero h1 { font-size: 1.8rem; line-height: 1.2; }
+    .game-info h1 { font-size: 2rem; }
+    .button-group { flex-direction: column; gap: 10px; }
+    
+    #lightbox img { width: 95%; height: auto; }
 }

@@ -16,14 +16,26 @@
         <img id="lightbox-img" src="" alt="Fullscreen Preview">
     </div>
 
+    <div id="search-overlay" class="hidden">
+        <div class="search-bar-wrapper">
+            <svg class="search-icon-overlay" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="mobile-search-input" placeholder="Search game..." autocomplete="off">
+            <span class="close-search-btn" onclick="toggleSearchPopup()">&times;</span>
+        </div>
+    </div>
+
     <nav>
         <div class="logo" onclick="resetToHome()" title="Back to Home / Reset Filter">
             SYMBIOTIC<span>GAMES</span>
         </div>
         
-        <div class="search-container">
+        <div class="search-container desktop-search">
             <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" id="search-input" placeholder="Search game, genre, or tech..." autocomplete="off">
+            <input type="text" id="desktop-search-input" placeholder="Search game..." autocomplete="off">
+        </div>
+
+        <div class="mobile-search-trigger" onclick="toggleSearchPopup()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </div>
     </nav>
 
@@ -39,12 +51,11 @@
                 <div class="card-image" style="background-image: url('img/agent.png')"></div>
                 <div class="card-content">
                     <span class="category">Arcade</span>
-                    <h3>Symiotic Agent Shooter</h3>
+                    <h3>Symbiotic Agent Shooter</h3>
                     <div class="tech-stack">
                         <span class="tech-badge" onclick="filterTag(event, 'Retro')">Retro</span>
                         <span class="tech-badge" onclick="filterTag(event, 'Action')">Action</span>
                     </div>
-                    
                 </div>
             </div>
 
@@ -57,7 +68,6 @@
                         <span class="tech-badge" onclick="filterTag(event, 'Physics')">Physics</span>
                         <span class="tech-badge" onclick="filterTag(event, 'Casual')">Casual</span>
                     </div>
-                                    
                 </div>
             </div>
 
@@ -70,7 +80,6 @@
                         <span class="tech-badge" onclick="filterTag(event, 'Endless')">Endless</span>
                         <span class="tech-badge" onclick="filterTag(event, 'Runner')">Runner</span>
                     </div>
-                
                 </div>
             </div>
 
@@ -83,7 +92,6 @@
                         <span class="tech-badge" onclick="filterTag(event, 'Brain')">Brain</span>
                         <span class="tech-badge" onclick="filterTag(event, 'Puzzle')">Puzzle</span>
                     </div>
-                    
                 </div>
             </div>
 
@@ -96,7 +104,6 @@
                         <span class="tech-badge" onclick="filterTag(event, 'Maze')">Maze</span>
                         <span class="tech-badge" onclick="filterTag(event, 'Strategy')">Strategy</span>
                     </div>
-                    
                 </div>
             </div>
 
@@ -108,7 +115,6 @@
                     <div class="tech-stack">
                         <span class="tech-badge" onclick="filterTag(event, 'Education')">Education</span>
                     </div>
-                    
                 </div>
             </div>
 
@@ -121,7 +127,6 @@
                         <span class="tech-badge" onclick="filterTag(event, 'Custom')">Custom</span>
                         <span class="tech-badge" onclick="filterTag(event, 'Retro')">Retro</span>
                     </div>
-                    
                 </div>
             </div>
 
